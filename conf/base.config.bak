@@ -1,0 +1,70 @@
+// conf/base.config
+//
+// Core, cluster-agnostic configuration.
+// Assumes the `eviann-nf` conda env (see ../environment.yml) is already
+// activated — tools are looked up on PATH, no per-process conda/container.
+params {
+  threads = 8
+  outdir  = "eviann_nf_results"
+
+  genome   = null          // genome fasta
+  proteins = []             // list of protein evidence fasta (related species)
+  uniprot  = null          // uniprot-sprot fasta fallback
+
+  // Each RNA evidence parameter accepts either a native Nextflow/Groovy list
+  // or a whitespace-delimited manifest path. Manifest sample names are assigned
+  // as tissue1, tissue2, ... in row order, matching eviann.sh.
+  rnaseq_paired = []        // list of [sample, [r1, r2]] or manifest rows: r1 r2 [type]
+  rnaseq_single = []        // list of [sample, r1]       or manifest rows: r1 [type]
+  isoseq        = []        // list of [sample, reads]    or manifest rows: reads isoseq
+  alt_est       = null      // assembled transcripts from related species (fasta)
+
+  ploidy        = 2
+  max_intron    = 0          // <=1 means auto, following eviann.sh
+  min_tpm       = 0.25       // short-read StringTie TPM/FPKM cutoff from eviann.sh
+  min_orf       = 75
+  exon_bases    = 3
+  wam_threshold = null       // normally produced by filter_by_score.pl; override only for debugging
+  lncrna_tpm    = 0.5
+  ab_initio     = true
+  mito_ctg_list = "${projectDir}/assets/empty_mito.txt"
+
+  // path to the vendored, untouched EviAnn fork — scripts are called as
+  // external commands, never modified.
+  eviann_src = "${projectDir}/../eviann/src"
+
+  tools {
+    hisat2        = "hisat2"
+    hisat2_build  = "hisat2-build"
+    minimap2      = "minimap2"
+    stringtie     = "stringtie"
+    samtools      = "samtools"
+    miniprot      = "miniprot"
+    gffread       = "gffread"
+    gffcompare    = "gffcompare"
+    makeblastdb   = "makeblastdb"
+    blastp        = "blastp"
+    transdecoder_longorfs = "TransDecoder.LongOrfs"
+    transdecoder_predict  = "TransDecoder.Predict"
+    fathom        = "fathom"
+    forge         = "forge"
+    hmm_assembler = "hmm-assembler.pl"
+  }
+}
+
+process {
+  cpus        = { Math.max(1, Runtime.getRuntime().availableProcessors()) }
+  memory      = '8 GB'
+  time        = '24h'
+  stageInMode = 'symlink'
+
+  withLabel: bigmem {
+    memory = '32 GB'
+  }
+  withLabel: local_only {
+    executor = 'local'
+    cpus     = 1
+    memory   = '2 GB'
+    time     = '1h'
+  }
+}

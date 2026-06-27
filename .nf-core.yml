@@ -1,0 +1,6 @@
+repository_type: pipeline
+nf_core_version: "4.0.2"
+update:
+  https://github.com/nf-core/modules:
+    nf-core:
+      miniprot/align: false

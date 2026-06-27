@@ -1,0 +1,85 @@
+{
+  "name": "eviann_nf",
+  "homePage": "",
+  "repos": {
+    "https://github.com/nf-core/modules.git": {
+      "modules": {
+        "nf-core": {
+          "blast/blastp": {
+            "branch": "master",
+            "git_sha": "3c81fd40c2955cc88e9c3baabea82ba05dd8f221",
+            "installed_by": ["modules"]
+          },
+          "blast/makeblastdb": {
+            "branch": "master",
+            "git_sha": "3c81fd40c2955cc88e9c3baabea82ba05dd8f221",
+            "installed_by": ["modules"]
+          },
+          "gffcompare": {
+            "branch": "master",
+            "git_sha": "3c81fd40c2955cc88e9c3baabea82ba05dd8f221",
+            "installed_by": ["modules"]
+          },
+          "gffread": {
+            "branch": "master",
+            "git_sha": "3c81fd40c2955cc88e9c3baabea82ba05dd8f221",
+            "installed_by": ["modules"]
+          },
+          "hisat2/align": {
+            "branch": "master",
+            "git_sha": "3c81fd40c2955cc88e9c3baabea82ba05dd8f221",
+            "installed_by": ["modules"]
+          },
+          "hisat2/build": {
+            "branch": "master",
+            "git_sha": "3c81fd40c2955cc88e9c3baabea82ba05dd8f221",
+            "installed_by": ["modules"]
+          },
+          "hisat2/extractsplicesites": {
+            "branch": "master",
+            "git_sha": "3c81fd40c2955cc88e9c3baabea82ba05dd8f221",
+            "installed_by": ["modules"]
+          },
+          "minimap2/align": {
+            "branch": "master",
+            "git_sha": "3c81fd40c2955cc88e9c3baabea82ba05dd8f221",
+            "installed_by": ["modules"]
+          },
+          "miniprot/align": {
+            "branch": "master",
+            "git_sha": "3c81fd40c2955cc88e9c3baabea82ba05dd8f221",
+            "installed_by": ["modules"]
+          },
+          "samtools/sort": {
+            "branch": "master",
+            "git_sha": "3c81fd40c2955cc88e9c3baabea82ba05dd8f221",
+            "installed_by": ["modules"]
+          },
+          "samtools/view": {
+            "branch": "master",
+            "git_sha": "3c81fd40c2955cc88e9c3baabea82ba05dd8f221",
+            "installed_by": ["modules"]
+          },
+          "stringtie/stringtie": {
+            "branch": "master",
+            "git_sha": "3c81fd40c2955cc88e9c3baabea82ba05dd8f221",
+            "installed_by": ["modules"]
+          },
+          "transdecoder/longorf": {
+            "branch": "master",
+            "git_sha": "3c81fd40c2955cc88e9c3baabea82ba05dd8f221",
+            "installed_by": ["modules"]
+          },
+          "transdecoder/predict": {
+            "branch": "master",
+            "git_sha": "3c81fd40c2955cc88e9c3baabea82ba05dd8f221",
+            "installed_by": ["modules"]
+          }
+        }
+      },
+      "subworkflows": {
+        "nf-core": {}
+      }
+    }
+  }
+}

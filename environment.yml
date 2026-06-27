@@ -1,0 +1,16 @@
+name: chimann
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - perl
+  - hisat2
+  - stringtie
+  - minimap2
+  - samtools
+  - miniprot
+  - gffread
+  - gffcompare
+  - transdecoder
+  - blast
